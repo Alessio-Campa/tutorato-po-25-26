@@ -5,7 +5,7 @@ public class Giostra {
 
     private int id;
     private String nome;
-    public Produttore produttore;
+    private Produttore produttore;
     private int maxNumeroPersone;
     private int numeroPersoneCurr = 0;
     private double prezzoBiglietto;
@@ -66,6 +66,10 @@ public class Giostra {
 
     public void getStato(){
         System.out.println("Persone sulla giostra al momento: " + numeroPersoneCurr);
+    }
+
+    public String getProducerName() {
+        return produttore.nome;
     }
 
 
