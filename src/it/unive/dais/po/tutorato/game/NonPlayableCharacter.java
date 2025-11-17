@@ -16,7 +16,6 @@ public class NonPlayableCharacter extends Character { // NPC
         return dialogs[currDialog++];
     }
 
-
     @Override
     public String toString() {
         String tmp = super.toString();

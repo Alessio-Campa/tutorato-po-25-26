@@ -1,5 +1,9 @@
 package it.unive.dais.po.tutorato.game;
 
+import it.unive.dais.po.tutorato.Rectangle;
+
+import java.util.List;
+
 import static java.lang.Math.floor;
 import static java.lang.Math.max;
 
@@ -31,7 +35,7 @@ public class PlayableCharacter extends Character {
         this.maxHp *= 1.5;
     }
 
-    public void damage(int dmg, double multiplier) {
+    public void receiveDamage(int dmg, double multiplier) {
         setHp((int) max(floor(getHp() - dmg * multiplier), 0));
     }
 
@@ -42,21 +46,32 @@ public class PlayableCharacter extends Character {
     }
 
     static void main() {
-        Character pc = new PlayableCharacter("Campa", 90);
+        PlayableCharacter pc = new PlayableCharacter("Alessio Campanelli", 90);
         NonPlayableCharacter npc = new NonPlayableCharacter("Pietro Ferrara", 1800, 20, new String[] {"Ciao", "Benvenuti a lezione"});
 
         Entity e = new NonPlayableCharacter("Alessandra Raffaeta", 103332342, 23423, new String[] {"Lezione di ASD"});
         e.spawn();
 
+        // Istanziare = new Classe(...);
+        System.out.println(pc.getHp());
+        Attackable a = pc; // Tipo dinamico: Playable Character, Tipo statico: Attackable (alias di pc)
+        a.receiveDamage(10);
+        System.out.println(pc.getHp());
+
         npc.spawn();
-        System.out.println(npc.getNextDialog());
-        System.out.println(npc.getNextDialog());
+        // System.out.println(npc.getNextDialog());
+        // System.out.println(npc.getNextDialog());
 
         // pc.damage(10, 0.75);
-        pc.damage(10);
+
+        npc.attack(pc, 1000);
+
 
         System.out.println(pc.toString());
         System.out.println(npc.toString());
+
+
+        Character.fight(pc, npc);
     }
 }
 

@@ -2,7 +2,7 @@ package it.unive.dais.po.tutorato.game;
 
 import static java.lang.Math.max;
 
-public class Character extends Entity {
+public class Character extends Entity implements Attacker, Attackable {
     protected int hp;
     protected int maxHp;
     protected int level;
@@ -48,8 +48,34 @@ public class Character extends Entity {
         return "This character is " + getName() + " and its id is: " + getId();
     }
 
-    public void damage(int dmg) {
+    @Override
+    public void receiveDamage(int dmg) {
         setHp(max(getHp() - dmg, 0));
+    }
+
+    @Override
+    public void attack(Attackable target, int dmg) {
+        System.err.println("Inside Generic method");
+        if (target instanceof PlayableCharacter pc){
+            attack(pc, dmg);
+        }
+        if (target instanceof NonPlayableCharacter npc){
+            attack(npc, dmg);
+        }
+    }
+
+    public void attack(NonPlayableCharacter target, int dmg) {
+        System.err.println("Inside NPC method");
+        target.receiveDamage(dmg);
+    }
+
+    public void attack(PlayableCharacter target, int dmg) {
+        System.err.println("Inside PC method");
+        target.receiveDamage(dmg, 2);
+    }
+
+    static void fight (Character c1, Character c2) {
+        System.out.println("[0] fighting " + c1.getName() + " and " + c2.getName());
     }
 
 
