@@ -3,6 +3,7 @@ package it.unive.dais.po.tutorato.game;
 import it.unive.dais.po.tutorato.Rectangle;
 
 import java.util.List;
+import java.util.Objects;
 
 import static java.lang.Math.floor;
 import static java.lang.Math.max;
@@ -43,6 +44,18 @@ public class PlayableCharacter extends Character {
     public String toString() {
         String tmp = super.toString();
         return "[PC] " + tmp + ". Its current xp is "  + getXp();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof PlayableCharacter that)) return false;
+        if (!super.equals(o)) return false;
+        return xp == that.xp;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(xp);
     }
 
     static void main() {

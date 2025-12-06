@@ -78,5 +78,14 @@ public class Character extends Entity implements Attacker, Attackable {
         System.out.println("[0] fighting " + c1.getName() + " and " + c2.getName());
     }
 
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Character that) {
 
+            return that.hp == this.hp &&
+                    that.maxHp == this.maxHp &&
+                    that.level == this.level;
+        }
+        return false;
+    }
 }
