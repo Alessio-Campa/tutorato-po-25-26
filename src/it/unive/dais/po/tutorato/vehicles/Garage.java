@@ -14,4 +14,10 @@ public class Garage {
             }
         }
     }
+
+    public static void addStuff(List<? super Vehicle> garage){
+        Car toyota = new MotorCar("Toyota", "Red", "AA000AA", 1000, 1000, 0.6);
+
+        garage.add(toyota);
+    }
 }

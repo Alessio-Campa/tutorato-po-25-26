@@ -2,6 +2,7 @@ package it.unive.dais.po.tutorato.vehicles;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public abstract class Vehicle {
     protected final String model;
@@ -58,9 +59,21 @@ public abstract class Vehicle {
         bikes.add(bike);
         bikes.add(bike);
 
-        // List<Vehicle> vs = bikes;
+        // Bicycle[] bikesArray = {bike, bike, bike}; // ARRAY di bici
+        // Vehicle[] garageArray = bikesArray; // ARRAY di veicoli
+        // garageArray[0] = toyota;
+
+        // List<Vehicle> vs = bikes; // invarianza
+
+        List<Object> objs = new ArrayList<>();
+        objs.add(bike);
+        objs.add(toyota);
+        objs.add(13);
+        objs.add("Ciao");
 
         Garage.printGarage(bikes);
         Garage.printGarage(garage);
+
+        Garage.addStuff(objs);
     }
 }
