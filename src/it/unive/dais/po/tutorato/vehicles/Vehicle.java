@@ -2,7 +2,6 @@ package it.unive.dais.po.tutorato.vehicles;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public abstract class Vehicle {
     protected final String model;

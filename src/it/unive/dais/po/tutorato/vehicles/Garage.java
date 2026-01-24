@@ -1,5 +1,9 @@
 package it.unive.dais.po.tutorato.vehicles;
 
+import it.unive.dais.po.tutorato.game.Entity;
+
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 public class Garage {

@@ -6,6 +6,7 @@ import java.util.List;
 public class Clan<CharacterType extends Character> {
     List<CharacterType> players;
     String name;
+
     Clan(CharacterType[] players, String name) {
         System.out.println("Creating Clan: " + name);
         this.players = List.of(players);
@@ -92,6 +93,10 @@ public class Clan<CharacterType extends Character> {
         // NonPlayableCharacter[] npcs = new NonPlayableCharacter[] {af, mp};
         // Object[] objs = npcs;
         // objs[0] = 0;
+
+        Object o1 = new PlayableCharacter(s, v);
+
+        List<Long> ids  = pcList.stream().map(pc -> pc.getId()).toList();
 
     }
 }
